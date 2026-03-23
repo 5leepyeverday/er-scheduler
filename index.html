@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>응급실 근무 일정 생성기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>응급실 근무 일정 생성기</h1>
+
+    <!-- 1. Basic settings -->
+    <section class="card">
+      <h2>기본 설정</h2>
+      <div class="form-row">
+        <label for="num-doctors">의사 수</label>
+        <input type="number" id="num-doctors" min="1" max="52" value="6" placeholder="명">
+        <span style="color:#666;font-size:13px">명 (A, B, C… 순으로 표기)</span>
+      </div>
+      <div class="form-row">
+        <label for="start-date">시작일</label>
+        <input type="date" id="start-date">
+      </div>
+      <div class="form-row">
+        <label for="end-date">종료일</label>
+        <input type="date" id="end-date">
+      </div>
+    </section>
+
+    <!-- 2. Working days & staff counts -->
+    <section class="card">
+      <h2>근무 요일 및 인원 설정</h2>
+      <p style="font-size:13px;color:#666;margin-bottom:12px">
+        근무하는 요일을 체크하고, 데이/나이트 인원 수를 입력하세요.
+      </p>
+      <div id="day-rows"></div>
+    </section>
+
+    <!-- 3. Carryover -->
+    <section class="card">
+      <h2>이월 정보 <span style="font-weight:400;font-size:.9rem;color:#888">(선택사항)</span></h2>
+      <p style="font-size:13px;color:#666;margin-bottom:10px">
+        시작일 전날 나이트 근무를 한 의사를 선택하세요.<br>
+        해당 의사는 시작일 데이 근무에서 제외됩니다.
+      </p>
+      <div id="carryover-inputs">
+        <span style="color:#aaa;font-size:13px">의사 수를 먼저 입력하세요.</span>
+      </div>
+    </section>
+
+    <!-- Generate -->
+    <button id="btn-generate">일정 검토 및 생성</button>
+
+    <!-- Results -->
+    <section id="section-results" style="display:none">
+      <div class="export-buttons">
+        <button id="btn-excel">📥 Excel 다운로드</button>
+        <button id="btn-csv">📋 CSV 다운로드</button>
+      </div>
+      <div id="schedule-warnings" style="display:none;margin-top:8px"></div>
+      <div id="stats-table"></div>
+      <div id="schedule-table" style="margin-top:8px"></div>
+    </section>
+  </div>
+
+  <!-- Validation Modal -->
+  <div id="modal" class="modal" style="display:none" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2>입력 확인</h2>
+      <div id="modal-body"></div>
+      <div class="modal-buttons">
+        <button id="btn-modal-cancel">닫기</button>
+        <button id="btn-modal-confirm">확인 — 일정 생성</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="holidays.js"></script>
+  <script src="scheduler.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
